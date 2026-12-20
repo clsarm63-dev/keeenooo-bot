@@ -14,8 +14,8 @@ from bs4 import BeautifulSoup
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
-BOT_TOKEN = os.environ["BOT_TOKEN"].strip(9171996520:AAEo6tmDLV2ufA-CLE8WPF9ZP-Sb-SmzPx8)
-CHAT_ID = os.environ.get("CHAT_ID", "").strip(5946640227)
+BOT_TOKEN = 9171996520:AAEo6tmDLV2ufA-CLE8WPF9ZP-Sb-SmzPx8
+CHAT_ID = 5946640227
 SOURCE_URL = os.environ.get("SOURCE_URL", "https://bayloto.kg/rezultaty/keno").strip()
 POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL", "900"))
 DB_PATH = os.environ.get("DB_PATH", "keno_draws.db").strip()
