@@ -2,6 +2,7 @@ services:
   - type: worker
     name: kvant-tiraj-bot
     runtime: python
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r talablar.txt
     startCommand: python bot.py
+
     
