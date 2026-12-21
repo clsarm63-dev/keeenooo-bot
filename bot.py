@@ -14,8 +14,8 @@ from bs4 import BeautifulSoup
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
-BOT_TOKEN = 9171996520:AAEo6tmDLV2ufA-CLE8WPF9ZP-Sb-SmzPx8
-CHAT_ID = 5946640227
+BOT_TOKEN = os.environ["BOT_TOKEN"].strip()9171996520:AAEo6tmDLV2ufA-CLE8WPF9ZP-Sb-SmzPx8
+CHAT_ID = os.environ.get("CHAT_ID", "").strip()5946640227
 SOURCE_URL = os.environ.get("SOURCE_URL", "https://bayloto.kg/rezultaty/keno").strip()
 POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL", "900"))
 DB_PATH = os.environ.get("DB_PATH", "keno_draws.db").strip()
@@ -129,7 +129,11 @@ def build_forecast(conn: sqlite3.Connection) -> tuple[list[int], list[tuple[int,
                 trios[comb] += 1
 
     top10 = [n for n, _ in freq.most_common(10)]
-    best_trio = [trios.most_common(1)[0][0]] if trios else ([(top10[0], top10[1], top10[2])] if len(top10) >= 3 else [])
+    best_trio = (
+        [trios.most_common(1)[0][0]]
+        if trios
+        else ([(top10[0], top10[1], top10[2])] if len(top10) >= 3 else [])
+    )
     return top10, best_trio, total
 
 
@@ -222,7 +226,7 @@ async def poll_worker(app: Application) -> None:
                 top10, trios, total = build_forecast(conn)
                 await app.bot.send_message(
                     chat_id=CHAT_ID,
-                    text=f"🆕 Yangi tiraj!\n\n" + format_forecast(top10, trios, total),
+                    text="🆕 Yangi tiraj!\n\n" + format_forecast(top10, trios, total),
                 )
         except Exception as exc:
             logging.exception("Poll error: %s", exc)
@@ -250,4 +254,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
     
